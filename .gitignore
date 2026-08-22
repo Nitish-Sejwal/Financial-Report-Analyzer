@@ -1,0 +1,15 @@
+keys.txt
+.env
+*.env
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+data/
+*.pkl
+.DS_Store
+.vscode/
+.idea/
