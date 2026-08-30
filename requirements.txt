@@ -1,3 +1,4 @@
 streamlit
 PyMuPDF
 camelot-py[cv]
+chromadb
