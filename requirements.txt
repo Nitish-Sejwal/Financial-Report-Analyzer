@@ -5,3 +5,4 @@ chromadb
 rank_bm25
 torch
 sentence-transformers
+groq
