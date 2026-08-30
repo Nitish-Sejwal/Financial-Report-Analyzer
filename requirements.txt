@@ -3,3 +3,4 @@ PyMuPDF
 camelot-py[cv]
 chromadb
 rank_bm25
+torch
