@@ -15,7 +15,7 @@ GROQ_MODELS = [
     "openai/gpt-oss-120b",
     "groq/compound",
 ]
-GEMINI_MODEL = "gemini-1.5-flash"
+GEMINI_MODEL = "gemini-2.5-flash"
 MAX_RETRIES = 3
 
 
