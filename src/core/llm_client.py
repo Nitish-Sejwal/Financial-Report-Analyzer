@@ -12,8 +12,7 @@ logger = logging.getLogger(__name__)
 GROQ_TIMEOUT_SECONDS = 30
 GROQ_MODELS = [
     "openai/gpt-oss-20b",
-    "openai/gpt-oss-120b",
-    "groq/compound",
+    "openai/gpt-oss-120b"
 ]
 GEMINI_MODEL = "gemini-2.5-flash"
 MAX_RETRIES = 3
@@ -49,16 +48,11 @@ class LLMClient:
 
     def generate(self, prompt: str, system_prompt: Optional[str] = None) -> LLMResponse:
         if self._groq:
-            for attempt in range(MAX_RETRIES):
-                try:
-                    text = self._call_groq(prompt, system_prompt)
-                    return LLMResponse(text=text, provider="groq", fell_back=False)
-                except (RateLimitError, APITimeoutError) as e:
-                    logger.warning(f"Groq attempt {attempt + 1} failed: {e}")
-                    if attempt < MAX_RETRIES - 1:
-                        time.sleep(2 ** attempt)
-                    else:
-                        logger.warning("All Groq attempts failed")
+            try:
+                text = self._call_groq(prompt, system_prompt)
+                return LLMResponse(text=text, provider="groq", fell_back=False)
+            except Exception as e:
+                logger.warning(f"Groq failed, falling back to Gemini: {e}")
 
         if self._gemini:
             try:
